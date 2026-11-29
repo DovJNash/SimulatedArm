@@ -11,7 +11,8 @@ import frc.lib.generic.hardware.motor.MotorProperties;
 import org.littletonrobotics.junction.Logger;
 
 import static frc.robot.RobotContainer.POSE_ESTIMATOR;
-import static frc.robot.subsystems.turret.TurretConstants.*;
+import static frc.robot.subsystems.turret.TurretConstants.TURRET_MECHANISM;
+import static frc.robot.subsystems.turret.TurretConstants.TURRET_MOTOR;
 import static frc.robot.utilities.FieldConstants.hubPose;
 
 public class Turret extends GenericSubsystem {
@@ -20,13 +21,15 @@ public class Turret extends GenericSubsystem {
         return Commands.run(() -> TURRET_MOTOR.setOutput(MotorProperties.ControlMode.POSITION, angle.getRotations()), this);
     }
 
+    private Rotation2d calcAngleToTarget(Pose3d targetPose){
+        double dx = targetPose.getY() - POSE_ESTIMATOR.getPose().getY() ;
+        double dy = targetPose.getX() - POSE_ESTIMATOR.getPose().getX();
+        return Rotation2d.fromRadians(Math.atan2(dx, dy)).minus(POSE_ESTIMATOR.getCurrentAngle());
+    }
+
     public Command trackHub() {
         return Commands.run(() -> {
-            double dy = hubPose.getY() - POSE_ESTIMATOR.getPose().getY();
-            double dx = hubPose.getX() - POSE_ESTIMATOR.getPose().getX();
-
-            Rotation2d angle = Rotation2d.fromRadians(Math.abs(Math.atan2(dy, dx)));
-            TURRET_MOTOR.setOutput(MotorProperties.ControlMode.POSITION,angle.getRotations());
+            TURRET_MOTOR.setOutput(MotorProperties.ControlMode.POSITION, calcAngleToTarget(hubPose).getRotations());
         }, this);
     }
 
@@ -47,7 +50,7 @@ public class Turret extends GenericSubsystem {
                     new Rotation3d(
                             0,
                             0,
-                            Rotation2d.fromRotations(TURRET_MOTOR.getSystemPosition()).getRadians())
+                            Rotation2d.fromRotations(TURRET_MOTOR.getClosedLoopTarget()).getRadians())
             );
 
             Logger.recordOutput("Components/TurretPose", current3dPose);

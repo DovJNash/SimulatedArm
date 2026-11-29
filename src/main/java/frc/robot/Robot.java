@@ -7,9 +7,11 @@ import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import frc.lib.generic.hardware.HardwareManager;
 import frc.robot.subsystems.leds.Leds;
 import org.littletonrobotics.junction.LoggedRobot;
+import org.littletonrobotics.junction.Logger;
 
 import static frc.robot.RobotContainer.LEDS;
 import static frc.robot.RobotContainer.POSE_ESTIMATOR;
+import static frc.robot.utilities.FieldConstants.hubPose;
 import static frc.robot.utilities.PathingConstants.initializeBLine;
 
 public class Robot extends LoggedRobot {
@@ -57,6 +59,7 @@ public class Robot extends LoggedRobot {
             autonomousCommand.cancel();
             autonomousCommand = null;
         }
+        Logger.recordOutput("hubPose", hubPose);
     }
 
     @Override

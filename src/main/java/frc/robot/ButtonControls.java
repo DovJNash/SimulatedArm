@@ -63,12 +63,6 @@ public class ButtonControls {
         setupDriving();
     }
 
-    private static void setupTurretButtons() {
-        DRIVER_CONTROLLER.getButton(Controller.Inputs.Y).onTrue(TURRET.trackHub());
-        DRIVER_CONTROLLER.getButton(Controller.Inputs.B).onTrue(ARM.setTargetAngle(Rotation2d.kCCW_90deg));
-        DRIVER_CONTROLLER.getButton(Controller.Inputs.A).onTrue(TURRET.setTargetPos(Rotation2d.kCCW_90deg));
-    }
-
     private static void configureBLineTuning() {
         setupDriving();
 
@@ -87,9 +81,12 @@ public class ButtonControls {
     private static void configureButtonsTeleop() {
         setupDriving();
 
+        DRIVER_CONTROLLER.getButton(Controller.Inputs.Y).onTrue(TURRET.trackHub());
+        DRIVER_CONTROLLER.getButton(Controller.Inputs.B).onTrue(ARM.setTargetAngle(Rotation2d.kCCW_90deg));
+        DRIVER_CONTROLLER.getButton(Controller.Inputs.A).onTrue(TURRET.setTargetPos(Rotation2d.kCCW_90deg));
+
         setupOperatorKeyboardButtons();
         setupTeleopLEDs();
-        setupTurretButtons();
     }
 
     private static void setupOperatorKeyboardButtons() {

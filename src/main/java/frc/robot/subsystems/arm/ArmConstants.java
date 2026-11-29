@@ -1,8 +1,6 @@
 package frc.robot.subsystems.arm;
 
-import edu.wpi.first.math.geometry.Pose3d;
 import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.math.geometry.Rotation3d;
 import edu.wpi.first.math.system.plant.DCMotor;
 import frc.lib.generic.Feedforward;
 import frc.lib.generic.hardware.motor.*;
@@ -24,14 +22,14 @@ public class ArmConstants {
     }
 
     private static void configureArmMotor() {
-        final MotorConfiguration ArmMotorConfiguration = new MotorConfiguration();
+        final MotorConfiguration armMotorConfiguration = new MotorConfiguration();
 
-        ArmMotorConfiguration.idleMode = MotorProperties.IdleMode.BRAKE;
+        armMotorConfiguration.idleMode = MotorProperties.IdleMode.BRAKE;
 
-        ArmMotorConfiguration.slot = new MotorProperties.Slot(0.145, 0, 0, 0.084973, 0, 0.13081, 0, Feedforward.Type.ARM);
+        armMotorConfiguration.slot = new MotorProperties.Slot(0.145, 0, 0, 0.084973, 0, 0.13081, 0, Feedforward.Type.ARM);
 
-        ArmMotorConfiguration.simulationSlot = new MotorProperties.Slot(5, 0, 1, 0, 0, 0);
-        ArmMotorConfiguration.simulationProperties = new SimProperties.Slot(
+        armMotorConfiguration.simulationSlot = new MotorProperties.Slot(5, 0, 1, 0, 0, 0);
+        armMotorConfiguration.simulationProperties = new SimProperties.Slot(
                 SimProperties.SimulationType.ARM,
                 DCMotor.getFalcon500(1),
                 1,
@@ -41,7 +39,7 @@ public class ArmConstants {
                 Rotation2d.fromRotations(MAX_ANGLE.getRotations()),
                 true);
 
-        ARM_MOTOR.configure(ArmMotorConfiguration);
+        ARM_MOTOR.configure(armMotorConfiguration);
 
         ARM_MOTOR.setMotorEncoderPosition(0);
 

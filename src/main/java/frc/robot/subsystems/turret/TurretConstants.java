@@ -20,12 +20,13 @@ public class TurretConstants {
     }
 
     private static void turretMotorConfig() {
-        MotorConfiguration turretConfig = new MotorConfiguration();
+        final MotorConfiguration turretMotorConfiguration = new MotorConfiguration();
 
-        turretConfig.idleMode = MotorProperties.IdleMode.BRAKE;
-        turretConfig.slot = new MotorProperties.Slot(1, 0, 0);
+        turretMotorConfiguration.idleMode = MotorProperties.IdleMode.BRAKE;
+        turretMotorConfiguration.slot = new MotorProperties.Slot(1, 0, 0);
 
-        turretConfig.simulationProperties = new SimProperties.Slot(SimProperties.SimulationType.ARM,
+        turretMotorConfiguration.simulationSlot = new MotorProperties.Slot(67, 69, 5990, 0, 0, 0);
+        turretMotorConfiguration.simulationProperties = new SimProperties.Slot(SimProperties.SimulationType.ARM,
                 DCMotor.getKrakenX60(1),
                 10,
                 2,
@@ -35,7 +36,7 @@ public class TurretConstants {
                 true
                 );
         TURRET_MOTOR.setMotorEncoderPosition(0);
-        TURRET_MOTOR.configure(turretConfig);
+        TURRET_MOTOR.configure(turretMotorConfiguration);
 
         TURRET_MOTOR.setupSignalUpdates(MotorSignal.VOLTAGE);
         TURRET_MOTOR.setupSignalUpdates(MotorSignal.CURRENT);
