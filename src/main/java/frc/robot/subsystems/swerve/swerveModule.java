@@ -10,7 +10,7 @@ public class swerveModule extends GenericSubsystem {
 
     public static SwerveModuleState targetState;
     public Motor driveMotor, steerMotor;
-    public Encoder swerveEncoder;
+    public static Encoder swerveEncoder;
 
     public swerveModule(Motor driveMotor, Motor steerMotor, Encoder swerveEncoder) {
         this.driveMotor = driveMotor;
@@ -40,7 +40,7 @@ public class swerveModule extends GenericSubsystem {
         return driveMotor.getMotorVelocity() * 2 * Math.PI;
     }
 
-    public Rotation2d getCurrentAngle() {
+    public static Rotation2d getCurrentAngle() {
         return Rotation2d.fromRotations(swerveEncoder.getEncoderPosition());
     }
 
