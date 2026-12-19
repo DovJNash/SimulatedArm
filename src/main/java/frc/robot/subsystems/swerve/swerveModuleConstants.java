@@ -16,9 +16,9 @@ import static frc.robot.utilities.PortsConstants.SwervePorts.*;
 public class swerveModuleConstants {
 
     protected static final Motor
-        FL_DRIVE_MOTOR = MotorFactory.createTalonFX("RB_DRIVE_MOTOR", FL_DRIVE_MOTOR_PORT),
-        FR_DRIVE_MOTOR = MotorFactory.createTalonFX("RF_DRIVE_MOTOR", FR_DRIVE_MOTOR_PORT),
-        RL_DRIVE_MOTOR = MotorFactory.createTalonFX("LF_DRIVE_MOTOR", RL_DRIVE_MOTOR_PORT),
+        FL_DRIVE_MOTOR = MotorFactory.createTalonFX("FL_DRIVE_MOTOR", FL_DRIVE_MOTOR_PORT),
+        FR_DRIVE_MOTOR = MotorFactory.createTalonFX("FR_DRIVE_MOTOR", FR_DRIVE_MOTOR_PORT),
+        RL_DRIVE_MOTOR = MotorFactory.createTalonFX("RL_DRIVE_MOTOR", RL_DRIVE_MOTOR_PORT),
         RR_DRIVE_MOTOR = MotorFactory.createTalonFX("RR_DRIVE_MOTOR", RR_DRIVE_MOTOR_PORT);
 
     protected static final Motor
@@ -33,30 +33,27 @@ public class swerveModuleConstants {
         RL_STEER_ENCODER = EncoderFactory.createCanCoder("RL_STEER_ENCODER", RL_STEER_ENCODER_PORT),
         RR_STEER_ENCODER = EncoderFactory.createCanCoder("RR_STEER_ENCODER", RR_STEER_ENCODER_PORT);
 
-    protected static final Motor[] SWERVE_DRIVE_MOTORS = {FL_DRIVE_MOTOR, FR_DRIVE_MOTOR, RL_DRIVE_MOTOR, RR_DRIVE_MOTOR};
-    protected static final Motor[] SWERVE_STEER_MOTORS = {FL_STEER_MOTOR, FR_STEER_MOTOR, RL_STEER_MOTOR, RR_STEER_MOTOR};
-    protected static final Encoder[] SWERVE_STEER_ENCODERS = {FL_STEER_ENCODER, FR_STEER_ENCODER, RL_STEER_ENCODER, RR_STEER_ENCODER};
+    protected static final Motor[] DRIVE_MOTORS = {FL_DRIVE_MOTOR, FR_DRIVE_MOTOR, RL_DRIVE_MOTOR, RR_DRIVE_MOTOR};
+    protected static final Motor[] STEER_MOTORS = {FL_STEER_MOTOR, FR_STEER_MOTOR, RL_STEER_MOTOR, RR_STEER_MOTOR};
+    protected static final Encoder[] STEER_ENCODERS = {FL_STEER_ENCODER, FR_STEER_ENCODER, RL_STEER_ENCODER, RR_STEER_ENCODER};
 
+
+    protected static final double[] STEER_ENCODER_OFFSETS = {2, 5, 1, 1};
     static {
-        for (Motor driveMotor : SWERVE_DRIVE_MOTORS) {
-            swerveMotorConfiguration(driveMotor);
-        }
-        for (Motor steerMotor : SWERVE_STEER_MOTORS) {
-            swerveMotorConfiguration(steerMotor);
-        }
-        for (Encoder steerEncoder : SWERVE_STEER_ENCODERS) {
-            swerveEncoderConfiguration(steerEncoder);
+        for (int i = 0; i < DRIVE_MOTORS.length; i++) {
+            swerveMotorConfiguration(DRIVE_MOTORS[i]);
+            swerveMotorConfiguration(STEER_MOTORS[i]);
+            swerveEncoderConfiguration(STEER_ENCODERS[i], STEER_ENCODER_OFFSETS[i]);
         }
     }
 
     protected static final double swerveWheelDiameter = 0.1016; //
-    private static final double offset = 2;
+
 
     private static void  swerveMotorConfiguration(Motor motor) {
         final MotorConfiguration swerveMotorConfiguration = new MotorConfiguration();
         swerveMotorConfiguration.idleMode = MotorProperties.IdleMode.BRAKE;
         swerveMotorConfiguration.slot = new MotorProperties.Slot(1, 0, 0);
-
         swerveMotorConfiguration.simulationSlot = new MotorProperties.Slot(1, 0, 0, 0, 0, 0);
         swerveMotorConfiguration.simulationProperties = new SimProperties.Slot(
                 SimProperties.SimulationType.SIMPLE_MOTOR,
@@ -67,7 +64,7 @@ public class swerveModuleConstants {
         motor.configure(swerveMotorConfiguration);
     }
 
-    public static void swerveEncoderConfiguration(Encoder encoder) {
+    public static void swerveEncoderConfiguration(Encoder encoder, double offset) {
         final EncoderConfiguration swerveEncoderConfiguration = new EncoderConfiguration();
         swerveEncoderConfiguration.offsetRotations = offset;
         swerveEncoderConfiguration.invert = false;

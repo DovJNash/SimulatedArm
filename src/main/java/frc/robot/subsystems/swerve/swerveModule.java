@@ -6,6 +6,8 @@ import frc.lib.generic.GenericSubsystem;
 import frc.lib.generic.hardware.encoder.Encoder;
 import frc.lib.generic.hardware.motor.Motor;
 
+import static frc.robot.subsystems.swerve.swerveModuleConstants.*;
+
 public class swerveModule extends GenericSubsystem {
 
     public static SwerveModuleState targetState;
@@ -15,7 +17,7 @@ public class swerveModule extends GenericSubsystem {
     public swerveModule(Motor driveMotor, Motor steerMotor, Encoder swerveEncoder) {
         this.driveMotor = driveMotor;
         this.steerMotor = steerMotor;
-        this.swerveEncoder = swerveEncoder;
+        swerveModule.swerveEncoder = swerveEncoder;
     }
 
     public static SwerveModuleState getTargetState() {
@@ -25,7 +27,7 @@ public class swerveModule extends GenericSubsystem {
     public static void setTargetState(Rotation2d angle, double Mps){
         targetState.angle = angle;
         targetState.speedMetersPerSecond = Mps;
-        targetState = SwerveModuleState.optimize(targetState, angle);
+        targetState.optimize(getCurrentAngle());
     }
 
     public double getCurrent(){
@@ -36,8 +38,8 @@ public class swerveModule extends GenericSubsystem {
         return steerMotor.getMotorVelocity();
     }
 
-    public double rpsToRds() {
-        return driveMotor.getMotorVelocity() * 2 * Math.PI;
+    public double rpsToMps() {
+        return driveMotor.getMotorVelocity() * swerveWheelDiameter * Math.PI;
     }
 
     public static Rotation2d getCurrentAngle() {
