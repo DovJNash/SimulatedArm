@@ -69,6 +69,8 @@ public class swerveModuleConstants {
         swerveEncoderConfiguration.offsetRotations = offset;
         swerveEncoderConfiguration.invert = false;
         swerveEncoderConfiguration.sensorRange = EncoderProperties.SensorRange.ZERO_TO_ONE;
+
+        encoder.configure(swerveEncoderConfiguration);
     }
 }
 
