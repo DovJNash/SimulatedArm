@@ -5,6 +5,7 @@ import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
 import edu.wpi.first.math.kinematics.SwerveModuleState;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
+import frc.lib.generic.hardware.motor.MotorProperties;
 
 import static frc.robot.subsystems.swerve.swerveConstants.*;
 
@@ -20,7 +21,12 @@ public class swerve {
         return chassisSpeedsToModuleStates.toSwerveModuleStates(chassisSpeeds);
     }
 
-    public void stopSwerve() {
-       System.out.println("Stopping Swerve");
+    public Command stopSwerve() {
+       Commands.runOnce(() -> {
+           for (swerveModule module : SWERVE_MODULES) {
+               module.driveMotor.setOutput(MotorProperties.ControlMode.CURRENT, 0);
+               module.steerMotor.setOutput(MotorProperties.ControlMode.CURRENT, 0);
+           }
+       });
     }
 }
